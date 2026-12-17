@@ -1,0 +1,7 @@
+[submodule "Marvel Timeline Scramble"]
+    path = Marvel Timeline Scramble
+    url = https://github.com/Maggie24611/marvel-timeline-scramble.git
+
+[submodule "Trivia"]
+    path = Trivia
+    url = https://github.com/Maggie24611/srujan-doomsday-trivia.git
