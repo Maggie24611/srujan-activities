@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: srujan-main-panel
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
+      - key: PANEL_ADMIN_PASSWORD
+        sync: false
+      - key: TIMELINE_ADMIN_PASSWORD
+        sync: false
+      - key: TRIVIA_ADMIN_PASSWORD
+        sync: false

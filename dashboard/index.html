@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SRUJAN MAIN PANEL — Activities Dashboard</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=3" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button id="brandBtn" class="brand" type="button" title="Return to Overview">
+          <img class="brand-logo" src="/srujan-logo.png" alt="Srujan 2026 — A Mega Hackathon" height="40" />
+          <span class="brand-text">
+            <span class="brand-title">SRUJAN MAIN PANEL</span>
+            <span class="brand-sub">Unified Activities Launchpad</span>
+          </span>
+        </button>
+
+        <nav class="app-tabs" id="appTabs" aria-label="Activities">
+          <button class="tab-btn active" data-view="overview" type="button">Overview</button>
+        </nav>
+
+        <div class="topbar-right">
+          <div class="health-pill" id="globalHealth">
+            <span class="health-dot"></span>
+            <span id="globalHealthText">Checking activities…</span>
+          </div>
+          <button id="adminOpenBtn" class="btn btn-ghost btn-sm admin-trigger hidden" type="button">
+            Admin Controls
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="overviewView" class="overview">
+      <section class="hero">
+        <div class="eyebrow">SINGLE-ORIGIN ACTIVITIES SUITE</div>
+        <h1>One Parent Dashboard.<br />Two Live Activities.</h1>
+        <p>
+          Launch, monitor, and switch between Marvel Timeline Scramble and DOOMSDAY Trivia from one
+          unified deployment.
+        </p>
+      </section>
+
+      <section class="cards-grid" id="cardsGrid"></section>
+    </main>
+
+    <section id="workspaceView" class="workspace hidden" aria-label="Embedded activity">
+      <div class="workspace-bar">
+        <div class="workspace-left">
+          <button id="backOverviewBtn" class="btn btn-ghost btn-sm" type="button">← Overview</button>
+          <span class="workspace-title" id="workspaceTitle">Activity</span>
+          <div class="subroute-pills" id="subroutePills"></div>
+        </div>
+        <div class="workspace-actions">
+          <code class="url-chip" id="workspaceUrl">/</code>
+          <button id="copyUrlBtn" class="btn btn-ghost btn-sm" type="button">Copy Link</button>
+          <button id="reloadFrameBtn" class="btn btn-ghost btn-sm" type="button">Reload</button>
+          <a id="openExternalBtn" class="btn btn-primary btn-sm" href="/" target="_blank" rel="noopener noreferrer">
+            Open Tab ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="frame-shell">
+        <iframe id="childFrame" title="Activity View" allow="fullscreen"></iframe>
+      </div>
+    </section>
+
+    <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <div class="card-tag">ORGANIZER PANEL</div>
+            <h2 id="adminModalTitle" class="modal-title">Activity Visibility Controls</h2>
+          </div>
+          <button id="adminCloseBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
+        </div>
+
+        <form id="adminLoginForm" class="admin-login">
+          <p class="modal-note">
+            Enter the Panel Admin password to toggle which activities are visible to participants.
+          </p>
+          <div id="adminLoginError" class="alert-error hidden"></div>
+          <div class="login-row">
+            <input
+              id="adminPasswordInput"
+              type="password"
+              class="text-input"
+              placeholder="Enter panel admin password"
+              autocomplete="current-password"
+              required
+            />
+            <button class="btn btn-primary" type="submit">Unlock</button>
+          </div>
+        </form>
+
+        <div id="adminControlsBody" class="admin-body hidden">
+          <div class="admin-section">
+            <div class="section-head">
+              <h3>Participant Visibility</h3>
+              <div class="section-actions">
+                <button id="showAllBtn" class="btn btn-ghost btn-sm" type="button">Show All</button>
+                <button id="hideAllBtn" class="btn btn-ghost btn-sm" type="button">Hide All</button>
+              </div>
+            </div>
+            <p class="modal-note">
+              Hidden activities are removed from participant dashboards and blocked on participant routes. Your unlocked browser and child <code>/admin</code> routes remain accessible.
+            </p>
+            <div id="visibilityList" class="visibility-list"></div>
+          </div>
+
+          <div class="modal-footer">
+            <button id="adminLogoutBtn" class="btn btn-ghost btn-sm" type="button">Lock Admin Session</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js?v=3"></script>
+  </body>
+</html>

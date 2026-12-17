@@ -1,0 +1,16 @@
+{
+  "name": "srujan-main-panel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Unified single-port dashboard and gateway hosting Marvel Timeline Scramble and DOOMSDAY Trivia.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "install:all": "node scripts/install-all.mjs",
+    "build": "node scripts/build-all.mjs",
+    "start": "node gateway.mjs",
+    "dev": "node gateway.mjs"
+  }
+}
