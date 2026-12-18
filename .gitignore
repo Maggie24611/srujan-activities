@@ -4,3 +4,6 @@ public/
 .env
 data/*.db*
 *.log
+
+.vercel
+.env*
