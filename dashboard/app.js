@@ -63,6 +63,7 @@ let activeRoutePath = null;
 let healthState = {};
 let visibility = { timeline: true, trivia: true };
 let isAdmin = false;
+let lastUiSnapshot = '';
 
 function getDisplayApps() {
   return isAdmin ? APPS : APPS.filter((app) => visibility[app.id]);
@@ -211,10 +212,21 @@ async function updateVisibility(patch) {
   }
 }
 
-function syncUiAfterVisibilityChange() {
+function syncUiAfterVisibilityChange(force = false) {
   if (activeAppId && !isAdmin && !visibility[activeAppId]) {
     openOverview();
   }
+  const snapshot = JSON.stringify({
+    activeAppId,
+    activeRoutePath,
+    healthState,
+    visibility,
+    isAdmin,
+  });
+  if (!force && snapshot === lastUiSnapshot) {
+    return;
+  }
+  lastUiSnapshot = snapshot;
   renderTabs();
   renderCards();
   renderAdminModal();
@@ -261,6 +273,7 @@ function openWorkspace(appId, path) {
 }
 
 async function refreshHealth() {
+  if (document.hidden) return;
   try {
     const res = await fetch('/api/health', { cache: 'no-store' });
     const data = await res.json();
@@ -285,18 +298,35 @@ async function refreshHealth() {
 }
 
 function connectVisibilityEvents() {
+  let openedAt = 0;
+  let quickCloses = 0;
   const es = new EventSource('/api/panel-events');
+  es.onopen = () => {
+    openedAt = Date.now();
+  };
   es.addEventListener('visibility', (event) => {
     try {
       const payload = JSON.parse(event.data);
       if (payload.visibility) {
-        visibility = payload.visibility;
-        syncUiAfterVisibilityChange();
+        const nextJson = JSON.stringify(payload.visibility);
+        if (nextJson !== JSON.stringify(visibility)) {
+          visibility = payload.visibility;
+          syncUiAfterVisibilityChange();
+        }
       }
     } catch {
       // ignore
     }
   });
+  es.onerror = () => {
+    // Serverless endpoints close SSE immediately; stop reconnecting if stream cannot stay open
+    if (openedAt && Date.now() - openedAt < 2000) {
+      quickCloses += 1;
+      if (quickCloses >= 2) {
+        es.close();
+      }
+    }
+  };
 }
 
 document.addEventListener('click', (event) => {
@@ -441,4 +471,4 @@ void refreshHealth().then(() => {
     openWorkspace(initialApp, initialPath || undefined);
   }
 });
-setInterval(refreshHealth, 10000);
+setInterval(refreshHealth, 30000);
