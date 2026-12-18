@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+const PUBLIC_DIR = path.join(ROOT, 'public');
 
 const builds = [
   {
@@ -19,12 +20,16 @@ const builds = [
       'bin',
       'vite.js',
     ),
+    distDir: path.join(ROOT, 'Marvel Timeline Scramble', 'client', 'dist'),
+    publicSubdir: 'timeline',
     base: '/timeline/',
   },
   {
     name: 'DOOMSDAY Trivia',
     cwd: path.join(ROOT, 'Trivia', 'Trivia'),
     viteBin: path.join(ROOT, 'Trivia', 'Trivia', 'node_modules', 'vite', 'bin', 'vite.js'),
+    distDir: path.join(ROOT, 'Trivia', 'Trivia', 'dist'),
+    publicSubdir: 'trivia',
     base: '/trivia/',
   },
 ];
@@ -46,4 +51,14 @@ for (const item of builds) {
   });
 }
 
-console.log('\nBoth activity frontends built successfully.');
+console.log('\n==> Assembling unified static bundle in public/...');
+fs.rmSync(PUBLIC_DIR, { recursive: true, force: true });
+fs.mkdirSync(PUBLIC_DIR, { recursive: true });
+fs.cpSync(path.join(ROOT, 'dashboard'), PUBLIC_DIR, { recursive: true });
+
+for (const item of builds) {
+  const targetDir = path.join(PUBLIC_DIR, item.publicSubdir);
+  fs.cpSync(item.distDir, targetDir, { recursive: true });
+}
+
+console.log('\nBoth activity frontends and unified public/ output built successfully.');

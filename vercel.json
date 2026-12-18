@@ -1,0 +1,91 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install && npm run install:all",
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.mjs": {
+      "maxDuration": 30,
+      "includeFiles": "data/**"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/timeline",
+      "destination": "/timeline/",
+      "permanent": false
+    },
+    {
+      "source": "/trivia",
+      "destination": "/trivia/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/healthz",
+      "destination": "/api/index?__route=/healthz"
+    },
+    {
+      "source": "/api/((?!index$).*)",
+      "destination": "/api/index?__route=/api/$1"
+    },
+    {
+      "source": "/timeline/api/(.*)",
+      "destination": "/api/index?__route=/timeline/api/$1"
+    },
+    {
+      "source": "/trivia/api/(.*)",
+      "destination": "/api/index?__route=/trivia/api/$1"
+    },
+    {
+      "source": "/timeline/((?!assets/|api/).*)",
+      "destination": "/timeline/index.html"
+    },
+    {
+      "source": "/trivia/((?!assets/|api/).*)",
+      "destination": "/trivia/index.html"
+    },
+    {
+      "source": "/((?!api/|timeline/|trivia/|assets/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/timeline/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/trivia/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

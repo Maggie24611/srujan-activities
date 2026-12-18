@@ -12,5 +12,12 @@
     "build": "node scripts/build-all.mjs",
     "start": "node gateway.mjs",
     "dev": "node gateway.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ws": "^8.18.1"
   }
 }
